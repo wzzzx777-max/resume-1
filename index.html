@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周文暄｜个人简历</title>
+  <style>
+    :root {
+      --bg: #f8f1df;
+      --card: #fffaf0;
+      --text: #2f2a24;
+      --muted: #6f665c;
+      --line: #d97745;
+      --line-soft: #efc7a4;
+      --tag: #f3dfc4;
+      --shadow: 0 18px 45px rgba(91, 66, 41, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: radial-gradient(circle at top left, #fff6df 0, var(--bg) 42%, #f3e8d4 100%);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 36px 18px;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(255, 250, 240, 0.92);
+      border: 1px solid rgba(217, 119, 69, 0.18);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 150px;
+      gap: 28px;
+      padding: 42px 48px 30px;
+      align-items: center;
+      border-bottom: 1px solid var(--line-soft);
+      background: linear-gradient(135deg, rgba(255, 250, 240, 0.95), rgba(247, 230, 202, 0.78));
+    }
+
+    .name {
+      font-size: 42px;
+      letter-spacing: 4px;
+      font-weight: 750;
+      margin-bottom: 8px;
+    }
+
+    .role {
+      font-size: 17px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .photo-wrap {
+      justify-self: end;
+      width: 138px;
+      height: 180px;
+      border-radius: 20px;
+      padding: 6px;
+      background: #fff7e7;
+      border: 1px solid rgba(217, 119, 69, 0.28);
+      box-shadow: 0 10px 26px rgba(117, 75, 35, 0.16);
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .content {
+      padding: 34px 48px 46px;
+    }
+
+    section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 21px;
+      font-weight: 730;
+      letter-spacing: 1px;
+    }
+
+    .section-title::after {
+      content: "";
+      height: 2px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--line), rgba(217, 119, 69, 0.08));
+      border-radius: 99px;
+    }
+
+    .edu-card,
+    .item,
+    .advantage-card {
+      background: rgba(255, 255, 255, 0.46);
+      border: 1px solid rgba(217, 119, 69, 0.12);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-weight: 720;
+      font-size: 16px;
+    }
+
+    .item-time {
+      color: var(--muted);
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    .advantages {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .advantage-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #3a2e25;
+    }
+
+    .advantage-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: var(--tag);
+      border: 1px solid rgba(217, 119, 69, 0.16);
+      color: #4f4035;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 14px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 24px 24px;
+        text-align: left;
+      }
+
+      .photo-wrap {
+        justify-self: start;
+        width: 120px;
+        height: 156px;
+        order: -1;
+      }
+
+      .name {
+        font-size: 34px;
+      }
+
+      .content {
+        padding: 28px 24px 34px;
+      }
+
+      .advantages {
+        grid-template-columns: 1fr;
+      }
+
+      .item-head {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1 class="name">周文暄</h1>
+        <p class="role">AI 品牌传播｜AI 内容增长｜GEO / LLMO / AEO｜新媒体内容运营</p>
+        <div class="contact">
+          <span>电话：(+86) 15665823941</span>
+          <span>邮箱：15665823941@163.com</span>
+          <span>方向：互联网运营 / AI 内容运营 / 品牌传播</span>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <img src="photo.jpg" alt="周文暄个人照片" />
+      </div>
+    </header>
+
+    <div class="content">
+      <section>
+        <h2 class="section-title">教育背景</h2>
+        <div class="edu-card">
+          <div class="item-head">
+            <div class="item-title">吉林建筑大学｜建筑学（中外合作办学） 本科</div>
+            <div class="item-time">2023.08 - 至今</div>
+          </div>
+          <p class="sub">建筑学训练强化审美判断、信息结构化表达、用户体验与逻辑组织能力，可迁移至 AI 内容、品牌传播与产品表达方向。</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">核心优势</h2>
+        <div class="advantages">
+          <div class="advantage-card">
+            <strong>AI 搜索与品牌可见度</strong>
+            <p>接触 GEO / LLMO / AEO 方向，能围绕品牌问题池、Prompt 测试、AI 回答结构、竞品共现与内容资产进行基础分析与优化。</p>
+          </div>
+          <div class="advantage-card">
+            <strong>AI Native 工作流</strong>
+            <p>长期使用 ChatGPT、Claude、Gemini、Perplexity、Kimi、DeepSeek、豆包等工具进行资料检索、内容生成与结构整理，工作与学习效率提升约 60%+。</p>
+          </div>
+          <div class="advantage-card">
+            <strong>内容增长与商业转化</strong>
+            <p>独立运营小红书账号，产出破千点赞内容；个人 IP 获客服务 40+ 付费客户，形成公域获客、私域承接、服务交付与复购维护闭环。</p>
+          </div>
+          <div class="advantage-card">
+            <strong>用户洞察与服务交付</strong>
+            <p>长期参与内容选题、用户沟通、需求确认与交付复盘，能从评论、私信与客户反馈中提炼内容切入点和转化话术。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">实习经历</h2>
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">北京聚宽投资管理有限公司｜AI 品牌与传播实习生（GEO / LLMO / AEO 方向）</div>
+            <div class="item-time">2026.04 - 2026.05</div>
+          </div>
+          <ul>
+            <li>参与品牌在 AI 问答场景中的可见性测试，围绕品牌词、行业词、竞品词及用户场景化问题，整理 Prompt 测试问题池与记录维度。</li>
+            <li>基于 baseline 测试结果，记录不同大模型回答中的品牌提及、竞品共现、信息准确性、回答结构与来源线索，协助定位品牌内容表达缺口。</li>
+            <li>结合测试样本，归纳大模型回答中的信息缺口、表达不稳定点与内容承接方式，辅助优化问答型内容的结构、关键词与信任表达。</li>
+            <li>完成面向 AI 问答场景的内容初稿与优化文章，围绕用户提问方式、回答结构、关键词表达与信任信息进行内容改写，形成内部评审与后续迭代材料。</li>
+            <li>沉淀“问题池-模型测试-baseline 记录-差异分析-内容改写建议”流程材料，并形成 FAQ 表达模板、问题分类框架与内容检查清单。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">项目与实践经历</h2>
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">AI 社交内容分发实践（叠叠社）｜内容运营实践</div>
+            <div class="item-time">2026.03</div>
+          </div>
+          <ul>
+            <li>参与 AI 陪伴型社交产品的短视频内容分发，负责素材录制、视频剪辑与多平台发布，探索 AI 虚拟角色在短视频平台的增长路径。</li>
+            <li>使用剪映与 AI 脚本工具辅助完成脚本整理、字幕生成与内容包装，建立基础内容生产 SOP，提高视频生产效率。</li>
+            <li>围绕标题、封面、开头节奏、互动话术和视觉风格进行基础测试，观察完播率、互动率与评论反馈变化。</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">个人 IP 商业化与用户增长实践（小红书 / 陪拍）｜独立运营 / 负责人</div>
+            <div class="item-time">2024.01 - 2025.03</div>
+          </div>
+          <ul>
+            <li>独立搭建小红书获客链路，围绕地域拍摄、探店出片、陪拍服务等需求场景进行关键词布局、标题封面优化与内容发布，实现 0 成本精准引流。</li>
+            <li>通过笔记内容、评论区互动、私信承接与朋友圈展示，形成“公域曝光-咨询转化-服务交付-复购维护”的用户增长链路，累计服务 40+ 付费客户。</li>
+            <li>建立客户预期管理与交付复盘流程，覆盖需求确认、风格沟通、现场引导、成片反馈与后续维护，推动复购率约 30%。</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">小红书账号运营与内容种草｜独立创作者</div>
+            <div class="item-time">2021.05 - 2022.12</div>
+          </div>
+          <ul>
+            <li>独立运营小红书账号，围绕生活方式、探店种草、消费体验等方向完成选题策划、图文编辑与账号维护。</li>
+            <li>产出 2 篇破千点赞内容，其中单篇达到 23 万+浏览量、6000+点赞，沉淀“视觉冲突 + 痛点引导 + 搜索关键词”的小红书爆文模型。</li>
+            <li>对接“好望水”等品牌及产品合作，完成选题策划、内容脚本、拍摄编辑、图文发布与交付反馈。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">校园经历</h2>
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">双创学院宣传部｜AI 工作流优化负责人</div>
+            <div class="item-time">2023.10 - 2024.10</div>
+          </div>
+          <ul>
+            <li>参与学院公众号内容运营，负责推文选题、资料整理、初稿撰写与排版校对等工作。</li>
+            <li>主动引入 DeepSeek、ChatGPT 等 AI 工具，搭建公众号选题、资料检索、推文初稿与校对流程，将单篇内容产出周期由约 120 分钟缩短至约 40 分钟。</li>
+            <li>沉淀选题拆解、标题优化、正文结构调整与发布前检查流程，提升公众号内容更新效率。</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div class="item-title">校辩论队｜三辩（逻辑统筹）</div>
+            <div class="item-time">2023.10 - 2024.10</div>
+          </div>
+          <ul>
+            <li>负责自由辩论环节，擅长在高压场景下快速捕捉核心观点、重组表达逻辑并进行情绪引导，具备较强文案逻辑与用户痛点抓取能力。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">技能与工具</h2>
+        <div class="tags">
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Gemini</span>
+          <span class="tag">Perplexity</span>
+          <span class="tag">Kimi / DeepSeek / 豆包</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">GEO / AEO 基础认知</span>
+          <span class="tag">小红书 / 抖音内容策划</span>
+          <span class="tag">标题封面优化</span>
+          <span class="tag">私域转化与用户沟通</span>
+          <span class="tag">剪映 / Premiere</span>
+          <span class="tag">Photoshop / Canva</span>
+          <span class="tag">HTML / CSS 基础</span>
+          <span class="tag">Cursor / Lovable / Bolt.new</span>
+          <span class="tag">Python 基础数据整理</span>
+          <span class="tag">英语 CET-6</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
